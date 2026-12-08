@@ -1,6 +1,6 @@
-import attendance from '../assets/attendance.png';
-import billSplit from '../assets/billSplit.png';
-import portfolio from '../assets/portfolio.png';
+import attendance from '../assets/attendance.webp';
+import billSplit from '../assets/billSplit.webp';
+import portfolio from '../assets/portfolio.webp';
 
 export const profile = {
   name: 'Alvin R. Lagoras',
@@ -121,6 +121,7 @@ export const skills: SkillGroup[] = [
 export type Project = {
   title: string;
   kind: 'Lab' | 'Training' | 'Build';
+  featured?: boolean;
   description: string;
   tags: string[];
   image?: string;
@@ -132,6 +133,7 @@ export const labs: Project[] = [
   {
     title: 'Home Network & Mini Data Center',
     kind: 'Lab',
+    featured: true,
     description:
       'A small server rack in a data cabinet with a router, access point, and unmanaged switches. Dual-WAN from two ISPs provides redundancy and failover; VLANs segment the network and Smart QoS prioritizes traffic.',
     tags: ['VLANs', 'Dual-WAN', 'Failover', 'QoS', 'Rack build'],
@@ -175,7 +177,8 @@ export const builds: Project[] = [
   },
 ];
 
-export const certifications = [
+// Add a public credential link as `verifyUrl` to show a "Verify" link on the card.
+export const certifications: { name: string; issuer: string; highlight?: boolean; verifyUrl?: string }[] = [
   { name: 'Google IT Support Professional Certificate', issuer: 'Google · Coursera', highlight: true },
   { name: 'Certified Cybersecurity Professional', issuer: 'Appkademiya', highlight: true },
   { name: 'Cybersecurity Fundamentals CTF Challenge — 2nd Place', issuer: 'Blackstridecyber', highlight: true },
@@ -185,6 +188,23 @@ export const certifications = [
   { name: 'Computer System Servicing NC II', issuer: 'TESDA' },
   { name: 'Electronic Products Assembly Servicing NC II', issuer: 'TESDA' },
 ];
+
+// Shown under the hero as quick proof points
+export const credentials = [
+  { label: 'Google IT Support', sub: 'Professional Certificate' },
+  { label: 'CTF 2nd Place', sub: 'Blackstridecyber' },
+  { label: 'Cyber404 #39', sub: 'Platform ranking' },
+  { label: 'TESDA NC II ×2', sub: 'CSS · EPAS' },
+];
+
+// Home lab topology for the diagram. Rename the VLANs to match your real setup.
+export const homeLab = {
+  wan: ['ISP 1 · WAN 1', 'ISP 2 · WAN 2'],
+  router: { name: 'Dual-WAN Router', note: 'failover · Smart QoS' },
+  switch: 'Switches',
+  ap: 'Access Point',
+  vlans: ['VLAN 10', 'VLAN 20', 'VLAN 30 · Wi-Fi'],
+};
 
 export const awards = ['Excellence in the field of Computer System Servicing'];
 
