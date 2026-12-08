@@ -1,130 +1,112 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import logo from '../assets/logo.png';
+import { profile } from '../data/profile';
+import Icon from './Icon';
+
+const links = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'contact', label: 'Contact' },
+];
 
 const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-      
-      // Update active section based on scroll position
-      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
-      const currentPosition = window.scrollY + 300;
-      
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          
-          if (currentPosition >= top && currentPosition <= top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Highlight the section that occupies the middle of the viewport
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    ['home', ...links.map((l) => l.id)].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
     };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-  
-  const navLinks = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'contact', label: 'Contact' }
-  ];
-
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-blue-500 shadow-md py-3' : 'bg-blue-500 py-5'}`}>
-      <div className="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center">
-            <a href="#home" className="text-2xl font-bold text-white">
-              Portfolio
-              <span className="text-white">.</span>
-            </a>
-          </div>
-          
-          {/* Desktop menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map(link => (
-              <a 
-                key={link.id}
-                href={`#${link.id}`} 
-                className={`
-                  font-medium transition-colors
-                  ${activeSection === link.id 
-                    ? 'text-white font-semibold border-b-2 border-white' 
-                    : 'text-green-100 hover:text-white hover:border-b-2 hover:border-white'}
-                `}
-              >
-                {link.label}
-              </a>
-            ))}
-            
-            <a 
-              href="#contact" 
-              className="px-6 py-2.5 bg-white text-blue-600 font-medium rounded-full hover:bg-blue-100 transition duration-300 shadow-md hover:shadow-lg"
+    <nav
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open ? 'border-b border-line bg-ink/80 backdrop-blur-xl' : 'border-b border-transparent'
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <a href="#home" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <img src={logo} alt="" className="h-8 w-8" />
+          <span className="font-semibold tracking-tight text-white">{profile.shortName}</span>
+        </a>
+
+        <div className="hidden items-center gap-1 lg:flex">
+          {links.map((l) => (
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              className={`rounded-md px-3 py-2 text-sm transition-colors ${
+                active === l.id ? 'text-white' : 'text-slate-400 hover:text-white'
+              }`}
             >
-              Let's Talk
+              {active === l.id && <span className="mr-1 text-accent">›</span>}
+              {l.label}
             </a>
-          </div>
-          
-          {/* Mobile menu button - Only visible on small screens */}
-          <div className="block md:hidden">
-            <button 
-              onClick={toggleMenu}
-              className="text-white hover:text-blue-100 focus:outline-none"
-              aria-label="Toggle menu"
-            >
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                {isMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
+          ))}
+          <a
+            href={profile.cvUrl}
+            download
+            className="ml-3 inline-flex items-center gap-2 rounded-lg border border-accent/40 px-4 py-2 text-sm font-medium text-accent transition hover:bg-accent/10"
+          >
+            <Icon name="download" className="h-4 w-4" />
+            Resume
+          </a>
         </div>
+
+        <button
+          onClick={() => setOpen(!open)}
+          className="rounded-md p-2 text-slate-300 hover:text-white lg:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {open ? <path d="M6 18L18 6M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
       </div>
-      
-      {/* Mobile menu */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-primary/95 shadow-lg">
-          <div className="px-4 pt-2 pb-3 space-y-1">
-            {navLinks.map(link => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className={`block px-3 py-2 rounded-md text-base font-medium ${
-                  activeSection === link.id
-                    ? 'text-white bg-secondary-dark border-b-2 border-white'
-                    : 'text-green-100 hover:text-white hover:bg-secondary-dark hover:border-b-2 hover:border-white'
-                }`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            ))}
-            
-            <a 
-              href="#contact" 
-              className="block px-3 py-2 mt-4 text-center bg-white text-blue-600 font-medium rounded-md hover:bg-blue-100 transition-colors duration-300"
-              onClick={() => setIsMenuOpen(false)}
+
+      {open && (
+        <div className="border-t border-line px-5 pb-5 pt-2 lg:hidden">
+          {links.map((l) => (
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              onClick={() => setOpen(false)}
+              className={`block rounded-md px-3 py-2.5 ${active === l.id ? 'bg-white/5 text-white' : 'text-slate-400'}`}
             >
-              Let's Talk
+              {l.label}
             </a>
-          </div>
+          ))}
+          <a
+            href={profile.cvUrl}
+            download
+            className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 font-medium text-ink"
+          >
+            <Icon name="download" className="h-4 w-4" />
+            Download Resume
+          </a>
         </div>
       )}
     </nav>
