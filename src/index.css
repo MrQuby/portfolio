@@ -62,6 +62,15 @@ body {
   animation: blink 1s steps(1) infinite;
 }
 
+/* Traffic flowing along network-diagram links */
+@keyframes flow {
+  to { stroke-dashoffset: -40; }
+}
+.flow {
+  stroke-dasharray: 6 14;
+  animation: flow 1.6s linear infinite;
+}
+
 @keyframes pulse-ring {
   0% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6); }
   100% { box-shadow: 0 0 0 8px rgb(52 211 153 / 0); }
@@ -73,5 +82,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .caret, .status-dot { animation: none; }
+  .caret, .status-dot, .flow { animation: none; }
 }

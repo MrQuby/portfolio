@@ -1,6 +1,7 @@
 import { builds, labs, profile } from '../data/profile';
 import type { Project } from '../data/profile';
 import Icon from './Icon';
+import NetworkDiagram from './NetworkDiagram';
 import Section from './Section';
 
 const Tags = ({ tags }: { tags: string[] }) => (
@@ -21,6 +22,25 @@ const LabCard = ({ p }: { p: Project }) => (
     <p className="mt-3 leading-relaxed text-slate-400">{p.description}</p>
     <div className="mt-5">
       <Tags tags={p.tags} />
+    </div>
+  </article>
+);
+
+const FeaturedLab = ({ p }: { p: Project }) => (
+  <article className="relative grid items-center gap-8 overflow-hidden rounded-xl border border-line bg-panel p-7 md:p-9 lg:grid-cols-[1fr_1.35fr]">
+    <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-brand/15 blur-3xl" />
+    <div className="relative">
+      <span className="inline-block rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-xs text-accent">
+        {p.kind} · featured
+      </span>
+      <h3 className="mt-4 text-2xl font-semibold text-white">{p.title}</h3>
+      <p className="mt-3 leading-relaxed text-slate-400">{p.description}</p>
+      <div className="mt-5">
+        <Tags tags={p.tags} />
+      </div>
+    </div>
+    <div className="relative rounded-lg border border-line bg-ink/70 p-3 sm:p-5">
+      <NetworkDiagram />
     </div>
   </article>
 );
@@ -59,6 +79,8 @@ const BuildCard = ({ p }: { p: Project }) => (
   </article>
 );
 
+const otherLabs = labs.filter((p) => !p.featured);
+
 const Projects = () => (
   <Section
     id="projects"
@@ -68,10 +90,15 @@ const Projects = () => (
     intro="Home lab infrastructure, security training, and a few things I've built along the way."
     className="bg-panel/40"
   >
-    <div className="grid gap-5 md:grid-cols-2">
-      {labs.map((p) => (
-        <LabCard key={p.title} p={p} />
+    <div className="space-y-5">
+      {labs.filter((p) => p.featured).map((p) => (
+        <FeaturedLab key={p.title} p={p} />
       ))}
+      <div className={`grid gap-5 ${otherLabs.length > 1 ? 'md:grid-cols-2' : ''}`}>
+        {otherLabs.map((p) => (
+          <LabCard key={p.title} p={p} />
+        ))}
+      </div>
     </div>
 
     <h3 className="mb-6 mt-16 font-mono text-sm text-slate-500">// builds</h3>

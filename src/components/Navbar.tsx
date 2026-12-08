@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import logo from '../assets/logo.png';
+import Logo from './Logo';
 import { profile } from '../data/profile';
 import Icon from './Icon';
 
@@ -48,7 +48,7 @@ const Navbar = () => {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#home" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <img src={logo} alt="" className="h-8 w-8" />
+          <Logo className="h-8 w-8" />
           <span className="font-semibold tracking-tight text-white">{profile.shortName}</span>
         </a>
 

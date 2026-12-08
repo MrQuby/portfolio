@@ -24,6 +24,11 @@ const Certifications = () => (
           <div>
             <p className="font-medium text-white">{c.name}</p>
             <p className="mt-0.5 text-sm text-slate-500">{c.issuer}</p>
+            {c.verifyUrl && (
+              <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm text-accent hover:text-cyan-300">
+                Verify <Icon name="external" className="h-3.5 w-3.5" />
+              </a>
+            )}
           </div>
         </li>
       ))}
