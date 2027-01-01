@@ -1,6 +1,24 @@
+import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import { profile } from '../data/profile';
 import Icon from './Icon';
+
+const cebuTime = () =>
+  new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit' });
+
+const Status = () => {
+  const [time, setTime] = useState(cebuTime);
+  useEffect(() => {
+    const t = window.setInterval(() => setTime(cebuTime()), 30_000);
+    return () => window.clearInterval(t);
+  }, []);
+  return (
+    <p className="flex items-center gap-2 font-mono text-xs text-slate-500">
+      <span className="status-dot h-1.5 w-1.5 rounded-full bg-ok" />
+      all systems operational · Cebu {time} PHT
+    </p>
+  );
+};
 
 const Footer = () => (
   <footer className="border-t border-line">
@@ -11,6 +29,7 @@ const Footer = () => (
           © {new Date().getFullYear()} {profile.name}
         </p>
       </div>
+      <Status />
       <div className="flex items-center gap-5 text-slate-500">
         <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-white">
           <Icon name="github" />

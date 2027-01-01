@@ -15,7 +15,7 @@ const Hero = () => (
           Open to SOC Analyst L1 roles
         </div>
 
-        <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl">{profile.shortName}</h1>
+        <h1 data-text={profile.shortName} className="glitch text-5xl font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl">{profile.shortName}</h1>
         <p className="mt-4 font-mono text-base text-accent sm:text-lg">
           SOC Analyst L1 <span className="text-slate-600">·</span> IT Support <span className="text-slate-600">·</span> Networking
         </p>
@@ -54,7 +54,7 @@ const Hero = () => (
         {/* Proof points */}
         <ul className="mt-10 grid max-w-xl grid-cols-2 gap-3">
           {credentials.map((c) => (
-            <li key={c.label} className="rounded-lg border border-line bg-panel/70 px-3.5 py-3">
+            <li key={c.label} className="hud rounded-lg border border-line bg-panel/70 px-3.5 py-3">
               <div className="flex items-center gap-1.5 text-sm font-semibold text-white">
                 <Icon name="badge" className="h-4 w-4 shrink-0 text-accent" />
                 {c.label}

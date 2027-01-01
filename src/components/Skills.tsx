@@ -14,7 +14,7 @@ const Skills = () => (
       {skills.map((group) => (
         <div
           key={group.title}
-          className="group rounded-xl border border-line bg-panel p-6 transition hover:-translate-y-1 hover:border-accent/40"
+          className="hud group rounded-xl border border-line bg-panel p-6 transition hover:-translate-y-1 hover:border-accent/40"
         >
           <div className="mb-5 flex items-center gap-3">
             <div className="rounded-lg bg-accent/10 p-2.5 text-accent transition group-hover:bg-accent/20">

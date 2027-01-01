@@ -89,7 +89,7 @@ export const skills: SkillGroup[] = [
   {
     title: 'Security & Monitoring',
     icon: 'shield',
-    items: ['Cybersecurity fundamentals', 'Network traffic analysis', 'Wireshark packet analysis'],
+    items: ['Wazuh SIEM', 'Cybersecurity fundamentals', 'Network traffic analysis', 'Wireshark packet analysis'],
   },
   {
     title: 'Threat Awareness',
@@ -99,7 +99,7 @@ export const skills: SkillGroup[] = [
   {
     title: 'Systems & Virtualization',
     icon: 'server',
-    items: ['Windows', 'Windows Server', 'Hyper-V', 'VirtualBox', 'OS installation & recovery'],
+    items: ['Proxmox VE', 'Windows', 'Windows Server', 'Hyper-V', 'VirtualBox', 'OS installation & recovery'],
   },
   {
     title: 'Networking',
@@ -135,8 +135,8 @@ export const labs: Project[] = [
     kind: 'Lab',
     featured: true,
     description:
-      'A small server rack in a data cabinet with a router, access point, and unmanaged switches. Dual-WAN from two ISPs provides redundancy and failover; VLANs segment the network and Smart QoS prioritizes traffic.',
-    tags: ['VLANs', 'Dual-WAN', 'Failover', 'QoS', 'Rack build'],
+      "A small server rack in a data cabinet with a router, access point, and unmanaged switches. Dual-WAN from two ISPs provides redundancy and failover; VLANs segment the network and Smart QoS prioritizes traffic. A Proxmox VE host runs the lab's virtual machines, including a Wazuh SIEM for log collection and security monitoring.",
+    tags: ['Proxmox VE', 'Wazuh SIEM', 'VLANs', 'Dual-WAN', 'Failover', 'QoS', 'Rack build'],
   },
   {
     title: 'Cybersecurity Training — Cyber404.net',
@@ -203,7 +203,9 @@ export const homeLab = {
   router: { name: 'Dual-WAN Router', note: 'failover · Smart QoS' },
   switch: 'Switches',
   ap: 'Access Point',
-  vlans: ['VLAN 10', 'VLAN 20', 'VLAN 30 · Wi-Fi'],
+  server: { name: 'Proxmox VE', note: 'hypervisor host' },
+  siem: { name: 'Wazuh SIEM', note: 'VM · security monitoring' },
+  vlans: ['VLAN 10', 'VLAN 20 · Wi-Fi'],
 };
 
 export const awards = ['Excellence in the field of Computer System Servicing'];

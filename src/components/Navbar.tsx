@@ -57,12 +57,12 @@ const Navbar = () => {
             <a
               key={l.id}
               href={`#${l.id}`}
-              className={`rounded-md px-3 py-2 text-sm transition-colors ${
+              className={`rounded-md px-3 py-2 font-mono text-[13px] transition-colors ${
                 active === l.id ? 'text-white' : 'text-slate-400 hover:text-white'
               }`}
             >
-              {active === l.id && <span className="mr-1 text-accent">›</span>}
-              {l.label}
+              <span className={active === l.id ? 'text-accent' : 'text-slate-600'}>./</span>
+              {l.label.toLowerCase()}
             </a>
           ))}
           <a
