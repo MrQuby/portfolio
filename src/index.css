@@ -79,7 +79,59 @@ body {
   animation: pulse-ring 1.8s ease-out infinite;
 }
 
+/* HUD corner brackets on cards */
+.hud { position: relative; }
+.hud::before, .hud::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--color-accent);
+  opacity: 0.55;
+  transition: width 250ms ease, height 250ms ease, opacity 250ms ease;
+  pointer-events: none;
+}
+.hud::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: inherit; }
+.hud::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: inherit; }
+.hud:hover::before, .hud:hover::after { width: 22px; height: 22px; opacity: 1; }
+
+/* RGB-split glitch on hover; data-text holds a copy of the heading */
+.glitch { position: relative; }
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  content: attr(data-text) / ""; /* decorative: keep out of the accessible name */
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.glitch::before { color: var(--color-accent); }
+.glitch::after { color: #f43f5e; }
+.glitch:hover::before { opacity: 0.8; animation: glitch-a 380ms steps(2) 2; }
+.glitch:hover::after { opacity: 0.8; animation: glitch-b 380ms steps(2) 2; }
+@keyframes glitch-a {
+  0% { transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); }
+  50% { transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); }
+  100% { transform: none; clip-path: inset(0 0 100% 0); }
+}
+@keyframes glitch-b {
+  0% { transform: translate(3px, -1px); clip-path: inset(55% 0 12% 0); }
+  50% { transform: translate(-3px, 1px); clip-path: inset(5% 0 65% 0); }
+  100% { transform: none; clip-path: inset(0 0 100% 0); }
+}
+
+/* Faint CRT scanlines over the whole page */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .glitch::before, .glitch::after { display: none; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .caret, .status-dot, .flow { animation: none; }

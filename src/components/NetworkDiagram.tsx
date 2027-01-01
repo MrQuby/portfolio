@@ -1,12 +1,13 @@
 import { homeLab } from '../data/profile';
 
-type BoxProps = { x: number; y: number; w: number; h: number; label: string; sub?: string; tone?: 'wan' | 'core' | 'edge' | 'vlan' };
+type BoxProps = { x: number; y: number; w: number; h: number; label: string; sub?: string; tone?: 'wan' | 'core' | 'edge' | 'vlan' | 'sec' };
 
 const tones = {
   wan: { stroke: '#3d5afe', fill: 'rgba(61,90,254,0.12)', text: '#c7d2fe' },
   core: { stroke: '#22d3ee', fill: 'rgba(34,211,238,0.10)', text: '#ffffff' },
   edge: { stroke: '#334155', fill: '#0b1220', text: '#e2e8f0' },
   vlan: { stroke: '#34d399', fill: 'rgba(52,211,153,0.08)', text: '#a7f3d0' },
+  sec: { stroke: '#f59e0b', fill: 'rgba(245,158,11,0.10)', text: '#fde68a' },
 };
 
 const Box = ({ x, y, w, h, label, sub, tone = 'edge' }: BoxProps) => {
@@ -39,14 +40,16 @@ const NetworkDiagram = () => {
     { d: 'M220 256 V278 H115 V300', c: '#34d399' },
     { d: 'M260 256 V278 H285 V300', c: '#34d399' },
     { d: 'M510 256 V300', c: '#34d399' },
+    // Proxmox host -> Wazuh VM
+    { d: 'M285 346 V380', c: '#f59e0b' },
   ];
 
   return (
     <svg
-      viewBox="0 0 630 350"
+      viewBox="0 0 630 430"
       className="h-auto w-full font-mono"
       role="img"
-      aria-label="Home network diagram: two ISPs feed a dual-WAN router with failover and QoS inside a data cabinet, which connects to switches and an access point serving segmented VLANs."
+      aria-label="Home network diagram: two ISPs feed a dual-WAN router with failover and QoS inside a data cabinet, which connects to switches and an access point serving segmented VLANs and a Proxmox VE host that runs a Wazuh SIEM virtual machine."
     >
       {/* data cabinet outline */}
       <rect x={136} y={96} width={298} height={174} rx={12} fill="none" stroke="#475569" strokeDasharray="4 5" />
@@ -65,8 +68,9 @@ const NetworkDiagram = () => {
       <Box x={150} y={210} w={180} h={46} label={homeLab.switch} />
       <Box x={440} y={210} w={140} h={46} label={homeLab.ap} />
       <Box x={40} y={300} w={150} h={40} label={homeLab.vlans[0]} tone="vlan" />
-      <Box x={210} y={300} w={150} h={40} label={homeLab.vlans[1]} tone="vlan" />
-      <Box x={440} y={300} w={150} h={40} label={homeLab.vlans[2]} tone="vlan" />
+      <Box x={210} y={300} w={150} h={46} label={homeLab.server.name} sub={homeLab.server.note} tone="core" />
+      <Box x={440} y={300} w={150} h={40} label={homeLab.vlans[1]} tone="vlan" />
+      <Box x={200} y={380} w={170} h={46} label={homeLab.siem.name} sub={homeLab.siem.note} tone="sec" />
     </svg>
   );
 };

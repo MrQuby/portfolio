@@ -18,7 +18,7 @@ const Experience = () => (
               i === 0 ? 'bg-accent' : 'bg-slate-600'
             }`}
           />
-          <article className="rounded-xl border border-line bg-panel p-6 transition hover:border-slate-600 md:p-7">
+          <article className="hud rounded-xl border border-line bg-panel p-6 transition hover:border-slate-600 md:p-7">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
               <h3 className="text-lg font-semibold text-white">
                 {job.role} <span className="text-slate-500">·</span>{' '}
